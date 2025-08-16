@@ -1,0 +1,13 @@
+name = "reframe-hut"
+compatibility_date = "2025-01-01"
+main = "functions/_middleware.js"
+
+[assets]
+directory = "dist"
+not_found_handling = "single-page-application"
+
+# Environment variables for OpenAI integration and Discord integration
+# Set with: wrangler secret put OPENAI_API_KEY
+# Set with: wrangler secret put DISCORD_WEBHOOK_URL
+[vars]
+# Add any non-secret environment variables here
