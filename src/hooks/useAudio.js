@@ -12,14 +12,16 @@ const useAudio = () => {
       end: '/sounds/singingbowl-sound.flac'
     };
     
+    const audioInstances = {};
     Object.entries(bells).forEach(([key, src]) => {
       const audio = new Audio(src);
       audio.preload = 'auto';
+      audioInstances[key] = audio;
       audioRefs.current[key] = audio;
     });
     
     return () => {
-      Object.values(audioRefs.current).forEach(audio => {
+      Object.values(audioInstances).forEach(audio => {
         if (audio && audio.pause) {
           audio.pause();
           audio.src = '';
@@ -32,30 +34,6 @@ const useAudio = () => {
     };
   }, []);
   
-  const createBellSound = (frequency, duration, volume = 0.3) => {
-    const context = audioRefs.current.context;
-    if (!context) return;
-    
-    // Create oscillator for the bell tone
-    const oscillator = context.createOscillator();
-    const gainNode = context.createGain();
-    
-    // Connect nodes
-    oscillator.connect(gainNode);
-    gainNode.connect(context.destination);
-    
-    // Set frequency (bell-like tones)
-    oscillator.frequency.setValueAtTime(frequency, context.currentTime);
-    
-    // Create bell-like envelope (quick attack, slow decay)
-    gainNode.gain.setValueAtTime(0, context.currentTime);
-    gainNode.gain.linearRampToValueAtTime(volume, context.currentTime + 0.01);
-    gainNode.gain.exponentialRampToValueAtTime(0.001, context.currentTime + duration);
-    
-    // Start and stop
-    oscillator.start(context.currentTime);
-    oscillator.stop(context.currentTime + duration);
-  };
 
   const playBell = async (type) => {
     try {

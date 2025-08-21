@@ -1,0 +1,10 @@
+name = "reframe-hut"
+compatibility_date = "2025-01-01"
+pages_build_output_dir = "./dist"
+
+# Environment variables (if you want to add the OpenAI key)
+# [vars]
+# OPENAI_API_KEY = "your-key-here"
+
+# Or use secrets for sensitive data (recommended)
+# Run: npx wrangler secret put OPENAI_API_KEY

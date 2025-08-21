@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-const CircleTimer = ({ duration, isPlaying, onComplete, progress }) => {
+const CircleTimer = ({ isPlaying, progress }) => {
   const [isAnimating, setIsAnimating] = useState(false);
   const [opacity, setOpacity] = useState(0);
   
@@ -20,12 +20,11 @@ const CircleTimer = ({ duration, isPlaying, onComplete, progress }) => {
 
   // Calculate the angle for the conic gradient (starts full, disappears clockwise as progress decreases)
   const disappearedAngle = 360 * (1 - progress);
-  const remainingAngle = 360 * progress;
 
   return (
     <div className="relative w-full h-full flex items-center justify-center">
       <div 
-        className={`relative w-[85vmin] h-[85vmin] rounded-full shadow-2xl transition-opacity duration-2000 ease-in-out ${
+        className={`relative w-[80vmin] h-[80vmin] sm:w-[85vmin] sm:h-[85vmin] rounded-full shadow-2xl transition-opacity duration-2000 ease-in-out ${
           isAnimating ? 'animate-pulse-slow' : ''
         }`}
         style={{
